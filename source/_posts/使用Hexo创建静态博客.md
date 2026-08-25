@@ -188,7 +188,50 @@ postInfo:
 - [Github Pages](https://hexo.io/zh-cn/docs/github-pages)
 - [GitLab Pages](https://hexo.io/zh-cn/docs/gitlab-pages.html)
 
+## 模板和草稿
 
+Hexo 提供了模板和草稿的功能。
+
+### 草稿
+
+草稿是指在Hexo中创建的文章，但是还没有发布。一般来说，可以在草稿中编写文章的内容，等文章完成后再发布。草稿的文章保存在`source/_drafts`目录下。尚未发布的草稿文章，不会在博客中显示。想要预览草稿有两种方式：
+
+```bash
+# 方式一：启动服务器时加上 --draft 参数，适用于本地部署
+hexo server --draft
+
+# 方式二：把草稿发布为正式文章
+hexo publish "草稿文章"
+```
+
+`publish` 命令会把 `source/_drafts/` 里的文件移动到 `source/_posts/` 目录下。
+
+也可以通过创建非主分支的方式来保存草稿文章，例如创建一个drafts分支，将草稿文章保存在该分支的`source/_drafts`目录下。这样，在部署时，Hexo会自动将草稿文章部署到远程服务器，同样不会在博客中显示。
+
+### 模板
+
+模板，或脚手架模板，是指在Hexo中通过执行 `hexo new` 创建新文章 / 页面时，Hexo 会读取`scaffolds`这个文件夹里的模板文件，生成对应 md 文件。默认情况下，Hexo有以下三个模板文件：
+
+- `post.md`：文章模板
+- `page.md`：页面模板
+- `default.md`：默认模板
+
+创建新文章时，通过 `hexo new [layout] <title>` 命令，Hexo 会根据 `layout` 模板名生成对应 md 文件（默认为post）。` title` 是文章的标题，必填。
+
+模板文件通常用来统一文章的头部格式 `front‑matter`，例如:
+
+```markdown
+---
+title: {{ title }}
+date: {{ date }}
+categories:
+tags:
+top: false
+author: ""
+img:
+summary:
+---
+```
 
 ## 相关文章
 

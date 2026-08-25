@@ -1,12 +1,13 @@
 ---
 title: Levels of Autonomous Driving
-tags: 
- - StudyNotes
- - ADAS
-categories: 
- - - StudyNotes
-   - ADAS
+tags:
+  - StudyNotes
+  - ADAS
+categories:
+  - - StudyNotes
+    - ADAS
 author: George Gu
+abbrlink: e5815c95
 date: 2025-07-10 15:02:51
 updated: 2025-07-10 15:02:51
 img:
